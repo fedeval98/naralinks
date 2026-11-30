@@ -19,7 +19,7 @@ function twitchStatusMiddlewarePlugin(env) {
       return
     }
 
-    const channel = env.TWITCH_CHANNEL || 'naraplayvt'
+    const channel = env.TWITCH_CHANNEL || 'narayokai_vt'
 
     try {
       const payload = await fetchTwitchStreamStatus({ channel })

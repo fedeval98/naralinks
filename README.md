@@ -1,6 +1,6 @@
-# NaraLinks — NaraPlayVT Official Link Hub
+# NaraLinks — NaraYokai_vt Official Link Hub
 
-Página oficial de enlaces de **NaraPlayVT**, construida con **Vue 3**, **Vite** y **Tailwind CSS**, con estado en directo de Twitch sin OAuth ni credenciales, soporte de accesibilidad, control de vídeo ambiental y diseño responsivo.
+Página oficial de enlaces de **NaraYokai_vt**, construida con **Vue 3**, **Vite** y **Tailwind CSS**, con estado en directo de Twitch sin OAuth ni credenciales, soporte de accesibilidad, control de vídeo ambiental y diseño responsivo.
 
 ## Características
 

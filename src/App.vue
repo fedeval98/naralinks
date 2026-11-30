@@ -173,7 +173,7 @@ onUnmounted(() => {
 
         <main
           id="links"
-          aria-label="Redes oficiales de NaraPlayVT"
+          aria-label="Redes oficiales de NaraYokai_vt"
           class="w-full scroll-mt-6 lg:col-span-6"
         >
           <ul class="editorial-directory m-0 flex flex-col p-0">

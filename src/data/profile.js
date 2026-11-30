@@ -1,17 +1,18 @@
 export const profile = {
-  name: 'NaraPlayVT',
-  handle: '@NaraPlayVT',
+  name: 'NaraYokai_vt',
+  handle: '@NaraYokai_vt',
   tagline: 'VTuber · Directos, clips y comunidad',
   avatar: {
-    src: '/pfp.webp',
-    alt: 'Ilustración de perfil de NaraPlayVT',
+    src: 'https://unavatar.io/x/NaraYokai_vt',
+    fallbackSrc: '/pfp.webp',
+    alt: 'Foto de perfil de NaraYokai_vt',
   },
   backgroundVideo: {
     src: 'https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1173010/b8968e6d9fb04c2fe911923a39d6121afa75169f.webm',
   },
   twitch: {
     broadcasterId: '903650668',
-    channelUrl: 'https://www.twitch.tv/naraplayvt',
+    channelUrl: 'https://www.twitch.tv/narayokai_vt',
     statusEndpoint: import.meta.env.VITE_TWITCH_STATUS_URL || '/api/twitch-status',
   },
   credit: {
@@ -27,15 +28,15 @@ export const links = [
     id: 'twitch',
     platform: 'twitch',
     name: 'Twitch',
-    handle: '@naraplayvt',
-    url: 'https://www.twitch.tv/naraplayvt',
+    handle: '@narayokai_vt',
+    url: 'https://www.twitch.tv/narayokai_vt',
   },
   {
     id: 'x',
     platform: 'x',
     name: 'X (Twitter)',
-    handle: '@NaraPlayVT',
-    url: 'https://twitter.com/NaraPlayVT',
+    handle: '@NaraYokai_vt',
+    url: 'https://x.com/NaraYokai_vt',
   },
   {
     id: 'discord',
@@ -48,7 +49,7 @@ export const links = [
     id: 'tiktok',
     platform: 'tiktok',
     name: 'TikTok',
-    handle: '@naraplayvt',
-    url: 'https://www.tiktok.com/@naraplayvt',
+    handle: '@NaraYokai_vt',
+    url: 'https://www.tiktok.com/@NaraYokai_vt',
   },
 ]

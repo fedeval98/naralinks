@@ -1,7 +1,7 @@
 {
   "name": "naralinks",
   "version": "1.0.0",
-  "description": "Official link-in-bio hub for NaraPlayVT with live Twitch status",
+  "description": "Official link-in-bio hub for NaraYokai_vt with live Twitch status",
   "private": true,
   "type": "module",
   "scripts": {

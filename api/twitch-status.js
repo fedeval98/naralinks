@@ -10,7 +10,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const channel = process.env.TWITCH_CHANNEL || 'naraplayvt'
+  const channel = process.env.TWITCH_CHANNEL || 'narayokai_vt'
 
   try {
     const data = await fetchTwitchStreamStatus({ channel })

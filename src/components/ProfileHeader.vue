@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   profile: {
@@ -20,6 +20,14 @@ const props = defineProps({
   },
 })
 
+const avatarSrc = ref(props.profile.avatar.src)
+
+function handleAvatarError() {
+  if (props.profile.avatar.fallbackSrc && avatarSrc.value !== props.profile.avatar.fallbackSrc) {
+    avatarSrc.value = props.profile.avatar.fallbackSrc
+  }
+}
+
 const liveSummary = computed(() => {
   const parts = ['En directo en Twitch']
   if (props.stream?.gameName) {
@@ -39,20 +47,22 @@ const liveSummary = computed(() => {
       class="relative h-[116px] w-[116px] overflow-hidden rounded-[20px] border-[1.5px] border-champagne/80 bg-[#0d0e15] shadow-[0_18px_48px_rgba(0,0,0,0.52)] sm:h-[148px] sm:w-[148px] lg:h-[172px] lg:w-[172px]"
     >
       <img
-        :src="profile.avatar.src"
+        :src="avatarSrc"
         :alt="profile.avatar.alt"
         width="172"
         height="172"
         fetchpriority="high"
         decoding="async"
-        class="h-full w-full object-cover object-[50%_20%]"
+        referrerpolicy="no-referrer"
+        class="h-full w-full object-cover object-center"
+        @error="handleAvatarError"
       />
     </div>
 
     <!-- Editorial display wordmark -->
     <h1
       translate="no"
-      class="mt-6 font-editorial text-[2.75rem] font-bold leading-[1.02] tracking-[-0.02em] text-ink [text-wrap:balance] sm:mt-7 sm:text-[3.75rem] lg:text-[4.65rem]"
+      class="mt-6 font-editorial text-[2.35rem] font-bold leading-[1.04] tracking-[-0.02em] text-ink [text-wrap:balance] sm:mt-7 sm:text-[3.5rem] lg:text-[4.35rem]"
     >
       {{ profile.name }}
     </h1>

@@ -5,7 +5,7 @@ import { fetchTwitchStreamStatus } from '../../lib/twitch.js'
  * Zero OAuth / zero secrets required.
  */
 export async function onRequestGet({ env }) {
-  const channel = env?.TWITCH_CHANNEL || 'naraplayvt'
+  const channel = env?.TWITCH_CHANNEL || 'narayokai_vt'
 
   try {
     const data = await fetchTwitchStreamStatus({ channel })

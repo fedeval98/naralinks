@@ -4,16 +4,16 @@ import { fetchTwitchStreamStatus } from '../lib/twitch.js'
 
 test('returns offline when DecAPI reports channel is offline', async () => {
   const mockFetch = async (url) => {
-    assert.match(String(url), /decapi\.me\/twitch\/uptime\/naraplayvt/)
+    assert.match(String(url), /decapi\.me\/twitch\/uptime\/narayokai_vt/)
     return {
       ok: true,
       status: 200,
-      text: async () => 'naraplayvt is offline',
+      text: async () => 'narayokai_vt is offline',
     }
   }
 
   const result = await fetchTwitchStreamStatus({
-    channel: 'naraplayvt',
+    channel: 'narayokai_vt',
     fetchImpl: mockFetch,
   })
 
@@ -42,7 +42,7 @@ test('returns live with game, title, and viewer count when channel is streaming'
   }
 
   const result = await fetchTwitchStreamStatus({
-    channel: 'naraplayvt',
+    channel: 'narayokai_vt',
     fetchImpl: mockFetch,
   })
 
@@ -69,7 +69,7 @@ test('falls back to Twitch channel page JSON-LD when DecAPI fails', async () => 
   }
 
   const result = await fetchTwitchStreamStatus({
-    channel: 'naraplayvt',
+    channel: 'narayokai_vt',
     fetchImpl: mockFetch,
   })
 
@@ -86,12 +86,12 @@ test('falls back to offline when DecAPI fails and Twitch HTML is not live', asyn
     return {
       ok: true,
       status: 200,
-      text: async () => '<html><body>NaraPlayVT</body></html>',
+      text: async () => '<html><body>NaraYokai_vt</body></html>',
     }
   }
 
   const result = await fetchTwitchStreamStatus({
-    channel: 'naraplayvt',
+    channel: 'narayokai_vt',
     fetchImpl: mockFetch,
   })
 
