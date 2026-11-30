@@ -19,17 +19,10 @@ function twitchStatusMiddlewarePlugin(env) {
       return
     }
 
-    // Reads credentials strictly server-side in Node; never exposed to the client bundle.
-    const clientId = env.TWITCH_CLIENT_ID || env.VITE_CLIENT_ID
-    const clientSecret = env.TWITCH_CLIENT_SECRET || env.VITE_CLIENT_SECRET
-    const broadcasterId = env.TWITCH_BROADCASTER_ID || '903650668'
+    const channel = env.TWITCH_CHANNEL || 'naraplayvt'
 
     try {
-      const payload = await fetchTwitchStreamStatus({
-        clientId,
-        clientSecret,
-        broadcasterId,
-      })
+      const payload = await fetchTwitchStreamStatus({ channel })
 
       res.statusCode = 200
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
@@ -37,7 +30,7 @@ function twitchStatusMiddlewarePlugin(env) {
       res.end(JSON.stringify(payload))
     } catch (error) {
       console.error('[vite twitch-status middleware]', error.message)
-      res.statusCode = 502
+      res.statusCode = 200
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
       res.setHeader('Cache-Control', 'no-store')
       res.end(

@@ -1,36 +1,30 @@
 # NaraLinks — NaraPlayVT Official Link Hub
 
-Página oficial de enlaces de **NaraPlayVT**, construida con **Vue 3**, **Vite** y **Tailwind CSS**, con estado en directo de Twitch vía proxy server-side (sin exponer credenciales en el navegador), soporte de accesibilidad, control de vídeo ambiental y diseño responsivo.
+Página oficial de enlaces de **NaraPlayVT**, construida con **Vue 3**, **Vite** y **Tailwind CSS**, con estado en directo de Twitch sin OAuth ni credenciales, soporte de accesibilidad, control de vídeo ambiental y diseño responsivo.
 
 ## Características
 
-- **Seguridad en Twitch API**: Las credenciales (`TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`) nunca se incluyen en el bundle cliente. Incluye:
+- **Estado de Twitch sin OAuth ni secretos**: Consulta el estado en directo del canal desde `/api/twitch-status` sin necesidad de login, tokens ni variables de entorno obligatorias. Incluye:
   - Middleware local en `vite.config.js` (`GET /api/twitch-status`) para desarrollo y preview.
   - Función serverless lista para **Vercel** (`api/twitch-status.js`).
   - Función edge lista para **Cloudflare Pages** (`functions/api/twitch-status.js`).
-  - Caché en memoria del token OAuth2 y polling inteligente que se pausa cuando la pestaña está en segundo plano.
+  - Polling inteligente cada 60 s que se pausa automáticamente cuando la pestaña está en segundo plano.
 - **Accesibilidad y rendimiento**:
   - Enlaces semánticos (`<a>` con `rel="noopener noreferrer"`), navegación completa por teclado, skip link y estados `:focus-visible`.
   - Respeta `prefers-reduced-motion`, pausa automáticamente el vídeo en segundo plano e incluye botón de pausa/reproducción.
   - Botón de compartir / copiar enlace con confirmación `aria-live="polite"`.
   - Sin dependencia de `axios` (usa `fetch` nativo).
 
-## Configuración local
+## Desarrollo local
 
-1. Copia `.env.example` a `.env` y rellena tus credenciales de Twitch (nunca uses el prefijo `VITE_` para el secreto):
-
-```sh
-cp .env.example .env
-```
-
-2. Instala dependencias y arranca el servidor de desarrollo:
+No necesitas configurar ningún `.env` para empezar:
 
 ```sh
-bun install
-bun run dev
+npm install
+npm run dev
 ```
 
-*(También compatible con `npm install` y `npm run dev`.)*
+*(También compatible con `bun install` y `bun run dev`.)*
 
 ## Scripts
 
@@ -47,6 +41,6 @@ Edita [`src/data/profile.js`](src/data/profile.js) para añadir, reordenar o act
 
 ## Despliegue
 
-- **Cloudflare Pages**: Conecta el repositorio (`npm run build`, carpeta `dist`) y configura `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET` como secretos de entorno. Cloudflare detectará automáticamente `functions/api/twitch-status.js`.
-- **Vercel**: Conecta el repositorio y configura las mismas variables de entorno. Vercel desplegará automáticamente `api/twitch-status.js`.
-- **Hosting estático puro (ej. GitHub Pages)**: Despliega `dist/`. Si no configuras `VITE_TWITCH_STATUS_URL`, la página oculta el indicador de estado de forma elegante sin mostrar errores.
+- **Vercel**: Conecta el repositorio y despliega directamente — no requiere variables de entorno. Vercel detecta automáticamente `api/twitch-status.js`.
+- **Cloudflare Pages**: Conecta el repositorio (`npm run build`, carpeta `dist`) — no requiere variables de entorno. Cloudflare detecta automáticamente `functions/api/twitch-status.js`.
+- **Variables opcionales**: ver [`.env.example`](.env.example).

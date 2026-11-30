@@ -2,19 +2,13 @@ import { fetchTwitchStreamStatus } from '../../lib/twitch.js'
 
 /**
  * Cloudflare Pages Function: GET /api/twitch-status
- * Keeps TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET strictly on the server.
+ * Zero OAuth / zero secrets required.
  */
 export async function onRequestGet({ env }) {
-  const clientId = env.TWITCH_CLIENT_ID || env.VITE_CLIENT_ID
-  const clientSecret = env.TWITCH_CLIENT_SECRET || env.VITE_CLIENT_SECRET
-  const broadcasterId = env.TWITCH_BROADCASTER_ID || '903650668'
+  const channel = env?.TWITCH_CHANNEL || 'naraplayvt'
 
   try {
-    const data = await fetchTwitchStreamStatus({
-      clientId,
-      clientSecret,
-      broadcasterId,
-    })
+    const data = await fetchTwitchStreamStatus({ channel })
 
     return new Response(JSON.stringify(data), {
       status: 200,
@@ -33,7 +27,7 @@ export async function onRequestGet({ env }) {
         checkedAt: new Date().toISOString(),
       }),
       {
-        status: 502,
+        status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'no-store',
