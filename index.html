@@ -1,18 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="dark">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/pfp.webp">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
-    <title>NaraPlayVT | Links</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090a10" />
+
+    <title>NaraPlayVT | Links oficiales</title>
+    <meta
+      name="description"
+      content="Enlaces oficiales de NaraPlayVT: directos en Twitch, X (Twitter), Discord de la comunidad y TikTok."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NaraPlayVT | Links oficiales" />
+    <meta
+      property="og:description"
+      content="Todos los enlaces oficiales de NaraPlayVT: directos en Twitch, X, Discord y TikTok."
+    />
+    <meta property="og:image" content="/pfp.webp" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="NaraPlayVT | Links oficiales" />
+    <meta
+      name="twitter:description"
+      content="Todos los enlaces oficiales de NaraPlayVT: directos en Twitch, X, Discord y TikTok."
+    />
+    <meta name="twitter:image" content="/pfp.webp" />
+
+    <link rel="icon" type="image/webp" href="/pfp.webp" />
+    <link rel="apple-touch-icon" href="/pfp.webp" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="flex justify-center items-center">
-    <video class="w-svw h-svh object-cover" playsinline autoplay muted loop poster src="https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/1173010/b8968e6d9fb04c2fe911923a39d6121afa75169f.webm">
-    </video>
-    <div class="bg-black/60 w-[320px] md:w-[468px] h-svh gap-6 flex flex-col absolute top-0 justify-center items-center" id="app"></div>
+  <body class="bg-canvas text-ink antialiased selection:bg-champagne/30 selection:text-ink">
+    <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

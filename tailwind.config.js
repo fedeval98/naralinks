@@ -1,27 +1,30 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./index.html",
-    "./src/**/*.{html,js,vue}"
+    './index.html',
+    './src/**/*.{html,js,vue}',
   ],
   theme: {
     extend: {
-        fontFamily:{
-          caveat: ["Caveat", 'cursive']
-        },
-        fontWeight:{ 
-          regular: 400,
-          medium: 450,
-          semibold:550,
-          bold: 600,
-          extrabold: 700,
-
-        },
-        fontStyle:{
-          normal: 'normal'
-        },
+      fontFamily: {
+        sans: [
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
+        editorial: ['"Playfair Display"', 'Georgia', 'serif'],
+      },
+      colors: {
+        canvas: '#090a10',
+        ink: '#f5f3ef',
+        champagne: '#e2c38b',
+        sand: '#d4c3a1',
+        muted: '#9ea3b2',
       },
     },
+  },
   plugins: [],
 }
-
